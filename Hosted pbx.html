@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bustammitel.net</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    /* Navbar Styling */
+    .navbar {
+      background: #ffffff;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      padding: 0.8rem 1rem;
+    }
+    .navbar-brand span {
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: #0d6efd;
+      letter-spacing: 0.5px;
+    }
+    .navbar-brand img {
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    .navbar-nav .nav-link {
+      font-weight: 500;
+      color: #333;
+      margin-left: 1rem;
+      transition: color 0.3s, border-bottom 0.3s;
+      border-bottom: 2px solid transparent;
+    }
+    .navbar-nav .nav-link:hover {
+      color: #0d6efd;
+      border-bottom: 2px solid #0d6efd;
+    }
+    .navbar-nav .nav-link.active {
+      color: #0d6efd;
+      border-bottom: 2px solid #0d6efd;
+    }
+    @media (max-width: 991px) {
+      .navbar-nav .nav-link {
+        margin-left: 0;
+        padding: 0.6rem 0;
+        border: none;
+      }
+      .navbar-nav .nav-link:hover {
+        border: none;
+        color: #0d6efd;
+      }
+    }
+
+    /* Hero Section */
+    .hero-section {
+      position: relative;
+      background:url("https://media.istockphoto.com/id/174469798/photo/happy-young-business-man-at-office.jpg?s=612x612&w=0&k=20&c=w9q1jyeaMetq8gGfkqTyY1MsjYQEkFaqtEol6_oBb0M=");
+      background-position: center;
+      background-size: cover;
+      padding: 140px 10px;
+      color: #fff;
+    }
+    .hero-overlay {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.5);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .footer {
+            background: #0c1424;
+            color: #ddd;
+            font-family: Arial, sans-serif;
+            padding-top: 50px;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+            padding: 0 40px 40px;
+        }
+
+        .footer-col h4 {
+            color: #fff;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        .footer-col p,
+        .footer-col li {
+            font-size: 14px;
+            margin: 6px 0;
+        }
+
+        .footer-col ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-col ul li a {
+            text-decoration: none;
+            color: #bbb;
+            transition: color .3s;
+        }
+
+        .footer-col ul li a:hover {
+            color: #fff;
+        }
+
+        .social-links a {
+            display: inline-block;
+            margin: 0 5px;
+            color: #fff;
+            background: #1a2336;
+            padding: 8px;
+            border-radius: 50%;
+            transition: background .3s;
+        }
+
+        .social-links a:hover {
+            background: #007bff;
+        }
+
+        .lang-currency select {
+            background: #1a2336;
+            color: #fff;
+            border: none;
+            padding: 6px 10px;
+            margin: 5px 0;
+            border-radius: 5px;
+        }
+
+        .payments img {
+            width: 50px;
+            margin: 5px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding: 15px;
+            border-top: 1px solid #2e3b50;
+            font-size: 14px;
+            color: #aaa;
+        }
+
+        .footer-bottom a {
+            color: #fff;
+            text-decoration: none;
+        }
+         .card img {
+      height: 200px;
+      object-fit: cover;
+    }
+     body {
+      background: #f8f9fa;
+    }
+    .ip-section {
+      padding: 60px 0;
+    }
+    .ip-img {
+      max-width: 100%;
+      border-radius: 15px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    }
+    .ip-info h2 {
+      font-weight: bold;
+      color: #2c3e50;
+    }
+    .ip-info ul {
+      list-style: none;
+      padding: 0;
+    }
+    .ip-info ul li {
+      background: #fff;
+      margin-bottom: 12px;
+      padding: 12px 18px;
+      border-radius: 10px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+    }
+    .ip-info ul li::before {
+      content: "✔";
+      color: #198754;
+      margin-right: 10px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+    <!-- ===== Navbar ===== -->
+  <nav class="navbar navbar-expand-lg">
+    <div class="container">
+      <!-- Logo + Brand -->
+      <a class="navbar-brand d-flex align-items-center" href="#">
+        <img src="assets/img/logo_transparent.png" alt="Logo" width="42" height="42" class="me-2">
+        <span>Bustammitel.net</span>
+      </a>
+
+      <!-- Toggler (Mobile) -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Nav Links -->
+      <div class="collapse navbar-collapse" id="mainNavbar">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="siptrunking.html">SIP Trunking</a></li>
+          <li class="nav-item"><a class="nav-link" href="hosted pbx.html">Hosted PBX</a></li>
+          <li class="nav-item"><a class="nav-link" href="call center.html">Call Center</a></li>
+          <li class="nav-item"><a class="nav-link" href="voip minute.html">VoIP Minutes</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero-section text-center">
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+      <h1 class="display-4 fw-bold">Hosted PBX</h1>
+      <p class="lead mt-3">
+        A modern cloud-based phone system that gives your business the flexibility, scalability,
+        and advanced communication features without heavy infrastructure.
+      </p>
+    </div>
+  </section>
+    <div class="container py-5">
+    <div class="text-center mb-5">
+      <h1 class="fw-semibold">Hosted PBX — Feature Cards</h1>
+      <p class="text-muted">Simple 6-card layout with an image on top and information below.</p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="card shadow-sm h-100">
+          <img src="https://media.istockphoto.com/id/950396958/photo/ip-telephony-cloud-pbx-concept-telephone-device-with-illustration-icon-of-voip-services.webp?b=1&s=612x612&w=0&k=20&c=Xjwl5EnDzG1ysTJ2AnkyVWk5nNhf7bg4F-wBuc2f9MQ=" class="card-img-top" alt="Cloud PBX">
+          <div class="card-body">
+            <h5 class="card-title">Cloud PBX</h5>
+            <ul>
+              <li>Geo-redundant hosting</li>
+              <li>99.99% uptime SLA</li>
+              <li>Unlimited extensions</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card shadow-sm h-100">
+          <img src="https://media.istockphoto.com/id/1141948407/photo/people-working-in-a-busy-office.jpg?s=612x612&w=0&k=20&c=QkW4N_hjHO3MffmyQhhB_kjTpBKYA7iCkx5fmVX3YV0=" class="card-img-top" alt="Auto Attendant">
+          <div class="card-body">
+            <h5 class="card-title">Auto Attendant</h5>
+            <ul>
+              <li>IVR menus & schedules</li>
+              <li>Multi‑language support</li>
+              <li>No-code call flows</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card shadow-sm h-100">
+          <img src="https://media.istockphoto.com/id/2178613602/photo/soldier-man-hand-click-on-tablet-to-use-program-of-radar-and-radio-aviation-for-test-system.jpg?s=612x612&w=0&k=20&c=2Tm-PzHsWCgUq1dwxFlxoHS11qcW7uHL42r0dEF_GmY=" class="card-img-top" alt="Call Recording">
+          <div class="card-body">
+            <h5 class="card-title">Call Recording</h5>
+            <ul>
+              <li>On-demand or always-on</li>
+              <li>AES‑256 at rest</li>
+              <li>30–365 day retention</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card shadow-sm h-100">
+          <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1600&auto=format&fit=crop" class="card-img-top" alt="Analytics Dashboard">
+          <div class="card-body">
+            <h5 class="card-title">Analytics Dashboard</h5>
+            <ul>
+              <li>Live queue stats</li>
+              <li>Abandon & SLA reports</li>
+              <li>Export to CSV</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card shadow-sm h-100">
+          <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?q=80&w=1600&auto=format&fit=crop" class="card-img-top" alt="Mobile & Softphone">
+          <div class="card-body">
+            <h5 class="card-title">Mobile & Softphone</h5>
+            <ul>
+              <li>iOS, Android, Desktop</li>
+              <li>Push notifications</li>
+              <li>HD voice & video</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card shadow-sm h-100">
+          <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=1600&auto=format&fit=crop" class="card-img-top" alt="Integrations & APIs">
+          <div class="card-body">
+            <h5 class="card-title">Integrations & APIs</h5>
+            <ul>
+              <li>CRM (HubSpot, SFDC)</li>
+              <li>Webhooks & REST API</li>
+              <li>Zapier ready</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <section class="ip-section">
+    <div class="container">
+      <div class="row align-items-center">
+        
+        <!-- Left Side: Image -->
+        <div class="col-md-6 mb-4 mb-md-0">
+          <img src="https://t4.ftcdn.net/jpg/04/03/01/93/240_F_403019380_ecqDOMQcb5MYL8mc9d3rFQxo26oYGmbl.jpg" 
+               alt="IP Phone" class="ip-img">
+        </div>
+        
+        <!-- Right Side: Information -->
+        <div class="col-md-6 ip-info">
+          <h2>IP Phone Features</h2>
+          <p class="text-muted">Reliable communication device for Hosted PBX solutions.</p>
+          <ul>
+            <li>Crystal clear HD Voice quality</li>
+            <li>Easy integration with Hosted PBX</li>
+            <li>Supports VoIP/SIP protocols</li>
+            <li>Multiple line support</li>
+            <li>Secure & Encrypted communication</li>
+            <li>Cost-effective business solution</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- ✅ Footer yahan paste karen -->
+    <!-- ======= FOOTER ======= -->
+    <footer class="footer">
+        <div class="footer-container">
+
+            <!-- Get In Touch -->
+            <div class="footer-col">
+                <h4>Get In Touch</h4>
+                <p><i class="fa fa-map-marker"></i> 123 Street, New York, USA</p>
+                <p><i class="fa fa-envelope"></i> info@example.com</p>
+                <p><i class="fa fa-phone"></i> +012 345 67890</p>
+                <p><i class="fa fa-phone"></i> +012 345 67890</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+
+            <!-- Company -->
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Press</a></li>
+                    <li><a href="#">Gift Cards</a></li>
+                    <li><a href="#">Magazine</a></li>
+                </ul>
+            </div>
+
+            <!-- Support -->
+            <div class="footer-col">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">Contact</a></li>
+                    <li><a href="#">Legal Notice</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms and Conditions</a></li>
+                    <li><a href="#">Sitemap</a></li>
+                    <li><a href="#">Cookie policy</a></li>
+                </ul>
+            </div>
+
+            <!-- Language & Payments -->
+            <div class="footer-col">
+                <div class="lang-currency">
+                    <select>
+                        <option>English</option>
+                        <option>Arabic</option>
+                    </select>
+                    <select>
+                        <option>$ USD</option>
+                        <option>€ EUR</option>
+                        <option>£ GBP</option>
+                    </select>
+                </div>
+                <h4>Payments</h4>
+                <div class="payments">
+                    <img src="https://img.icons8.com/color/48/000000/visa.png" alt="Visa">
+                    <img src="https://img.icons8.com/color/48/000000/mastercard.png" alt="Mastercard">
+                    <img src="https://img.icons8.com/color/48/000000/amex.png" alt="Amex">
+                    <img src="https://img.icons8.com/color/48/000000/paypal.png" alt="Paypal">
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom -->
+        <div class="footer-bottom">
+            <p>© Bustammitel.net, All right reserved. Designed by <a href="#">Shoaib Rajpoot</a></p>
+        </div>
+    </footer>
+
+    <!-- FontAwesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

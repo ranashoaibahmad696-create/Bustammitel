@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VoIP & eSIM Solutions</title>
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    /* ===== Hero Sections ===== */
+    .hero {
+      position: relative;
+      min-height: 80vh;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      text-align: center;
+    }
+    .hero::after{
+      content:"";
+      position:absolute; inset:0;
+      background: rgba(0,0,0,.55);
+    }
+    .hero-inner{
+      position: relative;
+      z-index: 1;
+      max-width: 900px;
+      padding: 2rem;
+    }
+    .section-title { font-weight: 800; }
+    .muted { color: #6c757d; }
+
+    .card {
+      border: none;
+      border-radius: 1rem;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+      transition: transform .25s ease;
+      height: 100%;
+    }
+    .card:hover { transform: translateY(-6px); }
+    .step { border-left: 3px solid #0d6efd; padding-left: 1rem; background: #f8f9fa; border-radius:.25rem; }
+    .cta { background: linear-gradient(135deg,#0d6efd 0%, #6610f2 100%); color:#fff; border-radius:1.25rem; }
+     * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif
+    }
+  /* ===== Navbar Theme ===== */
+    :root {
+        --nav-brand: #2e3f60;
+        --nav-brand-dark: #0056b3;
+        --nav-text: #333;
+        --nav-bg: #fff;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, Helvetica, sans-serif
+    }
+
+    /* ===== Navbar ===== */
+    nav {
+        width: 100%;
+        background: var(--nav-bg);
+        color: var(--nav-text);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 70px;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, .1);
+    }
+
+    .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        color: var(--nav-brand);
+        font-weight: 700;
+        font-size: 20px;
+    }
+
+    .logo img {
+        height: 50px;
+        width: auto;
+    }
+
+    .nav-links {
+        list-style: none;
+        display: flex;
+        gap: 28px;
+        align-items: center
+    }
+
+    .nav-links li {
+        position: relative
+    }
+
+    .nav-links a {
+        text-decoration: none;
+        color: var(--nav-text);
+        font-size: 17px;
+        font-weight: 500;
+        transition: .3s ease;
+        padding: 5px 8px;
+        display: inline-block
+    }
+
+    .nav-links a:hover {
+        color: var(--nav-brand);
+        transform: translateY(-4px);
+        box-shadow: 0 3px 8px rgba(0, 123, 255, .3);
+        border-radius: 4px
+    }
+
+    .dropdown {
+        display: none;
+        position: absolute;
+        top: 40px;
+        left: 0;
+        background: #fff;
+        min-width: 180px;
+        border-radius: 6px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, .12)
+    }
+
+    .dropdown a {
+        display: block;
+        padding: 10px 12px;
+        color: var(--nav-text);
+        font-size: 15px
+    }
+
+    .dropdown a:hover {
+        background: #f5f7fb;
+        color: var(--nav-brand)
+    }
+
+    .nav-links li:hover .dropdown {
+        display: block
+    }
+
+    .btn-login,
+    .btn-signup {
+        padding: 9px 18px;
+        border-radius: 25px;
+        border: none;
+        cursor: pointer;
+        font-size: 15px;
+        transition: .3s;
+        text-decoration: none
+    }
+
+    .btn-login {
+        background: transparent;
+        border: 1.5px solid var(--nav-brand);
+        color: var(--nav-brand)
+    }
+
+    .btn-login:hover {
+        background: var(--nav-brand);
+        color: #fff;
+        transform: translateY(-3px);
+        box-shadow: 0 3px 8px rgba(0, 123, 255, .3)
+    }
+
+    .btn-signup {
+        background: var(--nav-brand);
+        color: #fff;
+        margin-left: 8px
+    }
+
+    .btn-signup:hover {
+        background: var(--nav-brand-dark);
+        transform: translateY(-3px);
+        box-shadow: 0 3px 8px rgba(0, 123, 255, .3)
+    }
+
+    .menu-toggle {
+        display: none;
+        font-size: 28px;
+        cursor: pointer;
+        color: var(--nav-text)
+    }
+
+    @media (max-width:768px) {
+        nav {
+            flex-wrap: wrap;
+            padding: 15px 22px
+        }
+
+        .nav-links {
+            display: none;
+            flex-direction: column;
+            width: 100%;
+            margin-top: 12px;
+            background: #fff;
+            padding: 15px 0
+        }
+
+        .nav-links.active {
+            display: flex
+        }
+
+        .nav-links li {
+            text-align: center;
+            padding: 10px 0
+        }
+
+        .dropdown {
+            position: static;
+            box-shadow: none
+        }
+
+        .menu-toggle {
+            display: block
+        }
+    }
+    .footer {
+        background: #0c1424;
+        color: #ddd;
+        font-family: Arial, sans-serif;
+        padding-top: 50px;
+    }
+
+    .footer-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 30px;
+        padding: 0 40px 40px;
+    }
+
+    .footer-col h4 {
+        color: #fff;
+        margin-bottom: 15px;
+        font-size: 16px;
+    }
+
+    .footer-col p,
+    .footer-col li {
+        font-size: 14px;
+        margin: 6px 0;
+    }
+
+    .footer-col ul {
+        list-style: none;
+        padding: 0;
+    }
+
+    .footer-col ul li a {
+        text-decoration: none;
+        color: #bbb;
+        transition: color .3s;
+    }
+
+    .footer-col ul li a:hover {
+        color: #fff;
+    }
+
+    .social-links a {
+        display: inline-block;
+        margin: 0 5px;
+        color: #fff;
+        background: #1a2336;
+        padding: 8px;
+        border-radius: 50%;
+        transition: background .3s;
+    }
+
+    .social-links a:hover {
+        background: #007bff;
+    }
+
+    .lang-currency select {
+        background: #1a2336;
+        color: #fff;
+        border: none;
+        padding: 6px 10px;
+        margin: 5px 0;
+        border-radius: 5px;
+    }
+
+    .payments img {
+        width: 50px;
+        margin: 5px;
+    }
+
+    .footer-bottom {
+        text-align: center;
+        padding: 15px;
+        border-top: 1px solid #2e3b50;
+        font-size: 14px;
+        color: #aaa;
+    }
+
+    .footer-bottom a {
+        color: #fff;
+        text-decoration: none;
+    }
+
+
+  </style>
+</head>
+<body>
+      <!-- ===== Navbar ===== -->
+    <nav>
+        <a href="#" class="logo">
+            <img src="assets/img/logo_transparent.png" alt="VOIP Logo">
+            Bustammitel.net
+        </a>
+
+        <span class="menu-toggle" onclick="document.getElementById('menu').classList.toggle('active')">☰</span>
+
+        <ul class="nav-links" id="menu">
+            <li><a href="index.html">Home</a></li>
+            <li>
+                <a href="#">Services ▼</a>
+                <div class="dropdown">
+                    <a href="siptrunking.html">SIP Trunking</a>
+                    <a href="hosted pbx.html">Hosted PBX</a>
+                    <a href="call center.html">Call Center</a>
+                    <a href="voip minute.html">VoIP Minutes</a>
+                </div>
+            </li>
+            <li><a href="esim countries.html">eSIM countries</a></li>
+            <li><a href="solution.html">Solutions</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="register form.html" class="btn-login">Login</a></li>
+        </ul>
+    </nav>
+
+  
+
+  <!-- ===== VoIP Hero ===== -->
+  <section class="hero" style="background:url('https://media.istockphoto.com/id/1308038052/photo/close-up-on-headset-telephone-with-cloud-data-center-to-synchronize-on-saas-host-server-to.jpg?s=612x612&w=0&k=20&c=TgnzeWyTtkwojzmhiOzOahmPc01tvRaMNhvhpqnXipI=') center/cover no-repeat;">
+    <div class="hero-inner">
+      <h1 class="display-4 fw-bold">VoIP Solutions</h1>
+      <p class="lead">Seamless, reliable, and scalable voice communication over the internet — tailored for your business needs.</p>
+    </div>
+  </section>
+
+  <!-- ===== VoIP Info ===== -->
+  <section class="py-5">
+    <div class="container text-center">
+      <h2 class="section-title">Why Choose Our VoIP Solutions?</h2>
+      <p class="text-muted">Our VoIP services empower businesses with cost-effective communication, HD voice quality, advanced call management, and global connectivity.</p>
+    </div>
+  </section>
+
+  <!-- ===== VoIP Features ===== -->
+  <section class="py-5 bg-light">
+    <div class="container">
+      <div class="row g-4 text-center">
+        <div class="col-md-4">
+          <div class="card p-4"><h5>Cost Effective</h5><p class="muted">Save up to 60% compared to traditional phone systems.</p></div>
+        </div>
+        <div class="col-md-4">
+          <div class="card p-4"><h5>HD Voice</h5><p class="muted">Crystal-clear conversations with minimal latency.</p></div>
+        </div>
+        <div class="col-md-4">
+          <div class="card p-4"><h5>Scalable</h5><p class="muted">Easily add users and features as your business grows.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== VoIP Use Cases ===== -->
+  <section class="py-5">
+    <div class="container">
+      <h2 class="text-center section-title">Where VoIP Works Best</h2>
+      <div class="row g-4 mt-4">
+        <div class="col-md-6 col-lg-3"><div class="card p-4 text-center"><h6>Small Businesses</h6><p class="muted">Affordable and professional calling features.</p></div></div>
+        <div class="col-md-6 col-lg-3"><div class="card p-4 text-center"><h6>Call Centers</h6><p class="muted">IVR, analytics, and efficient call routing.</p></div></div>
+        <div class="col-md-6 col-lg-3"><div class="card p-4 text-center"><h6>Remote Teams</h6><p class="muted">Seamless connectivity for global teams.</p></div></div>
+        <div class="col-md-6 col-lg-3"><div class="card p-4 text-center"><h6>Enterprises</h6><p class="muted">Advanced security & integrations.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== eSIM Hero ===== -->
+  <section class="hero" style="background:url('https://media.istockphoto.com/id/2211326477/vector/human-hand-throw-standard-simcard-into-metal-trash-can-transition-from-classic-sim-card-to.jpg?s=612x612&w=0&k=20&c=GzD6j7Gultp29HR5jl6XQad4dK_g9j3CCQzFDHpY6go=') center/cover no-repeat;">
+    <div class="hero-inner">
+      <span class="badge bg-light text-dark mb-3">eSIM</span>
+      <h1 class="display-5 fw-bold">eSIM Solutions</h1>
+      <p class="lead">Physical SIM ki jhammelay se azaadi—instant activation, global connectivity, aur secure digital profiles.</p>
+    </div>
+  </section>
+
+  <!-- ===== eSIM Intro ===== -->
+  <section class="py-5">
+    <div class="container">
+      <h2 class="section-title mb-3">Why eSIM?</h2>
+      <p class="muted">eSIM se multi-profile support, remote provisioning, aur zero physical logistics milti hai. Perfect for IoT, travelers, and enterprises.</p>
+    </div>
+  </section>
+
+  <!-- ===== eSIM Features ===== -->
+  <section class="py-5 bg-light">
+    <div class="container">
+      <h3 class="section-title text-center mb-4">Core Features</h3>
+      <div class="row g-4">
+        <div class="col-md-4"><div class="card p-4"><h5>Remote Provisioning</h5><p class="muted">Activate/update anywhere.</p></div></div>
+        <div class="col-md-4"><div class="card p-4"><h5>Global Roaming Packs</h5><p class="muted">Cut roaming costs 50%+.</p></div></div>
+        <div class="col-md-4"><div class="card p-4"><h5>IoT Friendly</h5><p class="muted">Ideal for trackers, wearables, POS.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== eSIM Activation Steps ===== -->
+  <section class="py-5">
+    <div class="container">
+      <h3 class="section-title text-center mb-4">How to Activate</h3>
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <div class="step p-3 mb-3"><h6>1) Choose Plan</h6><p class="muted">Select local/regional/global data.</p></div>
+          <div class="step p-3 mb-3"><h6>2) Get QR Code</h6><p class="muted">Receive via email/portal.</p></div>
+          <div class="step p-3 mb-3"><h6>3) Scan & Install</h6><p class="muted">Add eSIM in phone settings.</p></div>
+          <div class="step p-3"><h6>4) Activate & Use</h6><p class="muted">Profile active, start using instantly.</p></div>
+        </div>
+        <div class="col-lg-6">
+          <div class="card p-4 h-100">
+            <h5>Tips</h5>
+            <ul class="muted">
+              <li>Install on Wi-Fi</li>
+              <li>Label lines (Work/Travel)</li>
+              <li>Keep QR code safe</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== eSIM Use Cases ===== -->
+  <section class="py-5 bg-light">
+    <div class="container">
+      <h3 class="section-title text-center mb-4">Use Cases</h3>
+      <div class="row g-4">
+        <div class="col-md-3"><div class="card p-4 text-center"><h6>Travelers</h6><p class="muted">Instant local data abroad.</p></div></div>
+        <div class="col-md-3"><div class="card p-4 text-center"><h6>Enterprises</h6><p class="muted">Bulk provisioning & control.</p></div></div>
+        <div class="col-md-3"><div class="card p-4 text-center"><h6>Remote Teams</h6><p class="muted">Multiple regions, one device.</p></div></div>
+        <div class="col-md-3"><div class="card p-4 text-center"><h6>IoT</h6><p class="muted">No SIM swaps, better uptime.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA ===== -->
+  <section class="py-5">
+    <div class="container">
+      <div class="cta p-5 text-center">
+        <h4 class="fw-bold mb-2">Ready to Switch?</h4>
+        <p class="mb-4">VoIP aur eSIM solutions dono se aapki business connectivity next-level ban jati hai.</p>
+        <a href="#" class="btn btn-light btn-lg">Get Started</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+   <footer class="footer">
+        <div class="footer-container">
+
+            <!-- Get In Touch -->
+            <div class="footer-col">
+                <h4>Get In Touch</h4>
+                <p><i class="fa fa-map-marker"></i> 123 Street, New York, USA</p>
+                <p><i class="fa fa-envelope"></i> info@example.com</p>
+                <p><i class="fa fa-phone"></i> +012 345 67890</p>
+                <p><i class="fa fa-phone"></i> +012 345 67890</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+
+            <!-- Company -->
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Press</a></li>
+                    <li><a href="#">Gift Cards</a></li>
+                    <li><a href="#">Magazine</a></li>
+                </ul>
+            </div>
+
+            <!-- Support -->
+            <div class="footer-col">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">Contact</a></li>
+                    <li><a href="#">Legal Notice</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms and Conditions</a></li>
+                    <li><a href="#">Sitemap</a></li>
+                    <li><a href="#">Cookie policy</a></li>
+                </ul>
+            </div>
+
+            <!-- Language & Payments -->
+            <div class="footer-col">
+                <div class="lang-currency">
+                    <select>
+                        <option>English</option>
+                        <option>Arabic</option>
+                    </select>
+                    <select>
+                        <option>$ USD</option>
+                        <option>€ EUR</option>
+                        <option>£ GBP</option>
+                    </select>
+                </div>
+                <h4>Payments</h4>
+                <div class="payments">
+                    <img src="https://img.icons8.com/color/48/000000/visa.png" alt="Visa">
+                    <img src="https://img.icons8.com/color/48/000000/mastercard.png" alt="Mastercard">
+                    <img src="https://img.icons8.com/color/48/000000/amex.png" alt="Amex">
+                    <img src="https://img.icons8.com/color/48/000000/paypal.png" alt="Paypal">
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom -->
+        <div class="footer-bottom">
+            <p>© Bustammitel.net, All right reserved. Designed by <a href="#">Shoaib Rajpoot </a></p>
+        </div>
+    </footer>
+
+    <!-- FontAwesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+</body>
+</html>

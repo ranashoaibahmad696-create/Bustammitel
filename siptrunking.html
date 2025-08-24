@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIP Trunking - Bustammitel.net</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: #f7f7fb
+        }
+
+        /* Navbar reuse */
+        .navbar {
+            background: #fff;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            padding: 0.8rem 1rem;
+        }
+
+        .navbar-brand span {
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: #0d6efd;
+        }
+
+        .navbar-nav .nav-link {
+            font-weight: 500;
+            color: #333;
+            margin-left: 1rem;
+            border-bottom: 2px solid transparent;
+            transition: .3s
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: #0d6efd;
+            border-bottom: 2px solid #0d6efd;
+        }
+
+        .navbar-nav .nav-link.active {
+            color: #0d6efd;
+            border-bottom: 2px solid #0d6efd;
+        }
+
+        /* Hero */
+        .hero {
+            background: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRbzyKFJMm7VSA51iaY5y9M50xM5HBzGqJbhQ&s') center/cover no-repeat;
+            color: #000000;
+            padding: 6rem 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-weight: 700;
+            font-size: 2.8rem
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            max-width: 700px;
+            margin: auto
+        }
+
+        /* Cards */
+        .feature-card {
+            border: none;
+            border-radius: 1rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .feature-card img {
+            height: 200px;
+            object-fit: cover;
+            border-top-left-radius: 1rem;
+            border-top-right-radius: 1rem;
+        }
+
+        /* Section heading */
+        .section-title {
+            font-weight: 700;
+            color: #0d6efd;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer {
+            background: #0c1424;
+            color: #ddd;
+            font-family: Arial, sans-serif;
+            padding-top: 50px;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+            padding: 0 40px 40px;
+        }
+
+        .footer-col h4 {
+            color: #fff;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        .footer-col p,
+        .footer-col li {
+            font-size: 14px;
+            margin: 6px 0;
+        }
+
+        .footer-col ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-col ul li a {
+            text-decoration: none;
+            color: #bbb;
+            transition: color .3s;
+        }
+
+        .footer-col ul li a:hover {
+            color: #fff;
+        }
+
+        .social-links a {
+            display: inline-block;
+            margin: 0 5px;
+            color: #fff;
+            background: #1a2336;
+            padding: 8px;
+            border-radius: 50%;
+            transition: background .3s;
+        }
+
+        .social-links a:hover {
+            background: #007bff;
+        }
+
+        .lang-currency select {
+            background: #1a2336;
+            color: #fff;
+            border: none;
+            padding: 6px 10px;
+            margin: 5px 0;
+            border-radius: 5px;
+        }
+
+        .payments img {
+            width: 50px;
+            margin: 5px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding: 15px;
+            border-top: 1px solid #2e3b50;
+            font-size: 14px;
+            color: #aaa;
+        }
+
+        .footer-bottom a {
+            color: #fff;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <img src="assets/img/logo_transparent.png" alt="Logo" width="42" height="42" class="me-2">
+                <span>Bustammitel.net</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="sip-trunking.html">SIP Trunking</a></li>
+                    <li class="nav-item"><a class="nav-link" href="Hosted pbx.html">Hosted PBX</a></li>
+                    <li class="nav-item"><a class="nav-link" href="call center.html">Call Center</a></li>
+                    <li class="nav-item"><a class="nav-link" href="voip minute.html">VoIP Minutes</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>SIP Trunking Solutions</h1>
+            <p>Scale your business communications with reliable SIP trunking. Connect your PBX to the world with cost
+                savings and enterprise-grade quality.</p>
+            <a href="contact.html" class="btn btn-primary btn-lg mt-4">Get Started</a>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="section-title text-center">Why Choose Our SIP Trunking?</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card feature-card h-100">
+                        <img src="assets/img/frustrated-businessman-shouting-while-working-computer-having-some-problems.jpg"
+                            alt="">
+                        <div class="card-body text-center">
+                            <h5 class="fw-bold">Scalable</h5>
+                            <p>Add or remove channels instantly as your business grows.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card feature-card h-100">
+                        <img src="https://images.unsplash.com/photo-1525182008055-f88b95ff7980?auto=format&fit=crop&w=800&q=80"
+                            alt="">
+                        <div class="card-body text-center">
+                            <h5 class="fw-bold">Reliable</h5>
+                            <p>99.99% uptime with carrier-grade infrastructure and redundancy.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card feature-card h-100">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR9aw5Rt7o-YjNTquDmmfZIHWvK52sIaGpEqQ&s"
+                            alt="">
+                        <div class="card-body text-center">
+                            <h5 class="fw-bold">Cost-Effective</h5>
+                            <p>Save up to 50% compared to traditional phone lines.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="py-5 bg-white">
+        <div class="container">
+            <h2 class="section-title">Key Benefits</h2>
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item">✔ Compatible with most on-premise & hosted PBX systems</li>
+                <li class="list-group-item">✔ Secure SIP with TLS & SRTP encryption</li>
+                <li class="list-group-item">✔ Local, toll-free & international numbers available</li>
+                <li class="list-group-item">✔ Instant provisioning & online management</li>
+                <li class="list-group-item">✔ 24/7 support with dedicated account managers</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Call To Action -->
+    <section class="py-5 text-center bg-light" id="contact">
+        <div class="container">
+            <h2 class="fw-bold">Ready to Move to SIP?</h2>
+            <p class="mb-4">Talk to our experts today and discover the benefits of SIP trunking for your business.</p>
+            <a href="contact.html" class="btn btn-primary btn-lg">Contact Us</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+
+            <!-- Get In Touch -->
+            <div class="footer-col">
+                <h4>Get In Touch</h4>
+                <p><i class="fa fa-map-marker"></i> 123 Street, New York, USA</p>
+                <p><i class="fa fa-envelope"></i> info@example.com</p>
+                <p><i class="fa fa-phone"></i> +012 345 67890</p>
+                <p><i class="fa fa-phone"></i> +012 345 67890</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+
+            <!-- Company -->
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Press</a></li>
+                    <li><a href="#">Gift Cards</a></li>
+                    <li><a href="#">Magazine</a></li>
+                </ul>
+            </div>
+
+            <!-- Support -->
+            <div class="footer-col">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">Contact</a></li>
+                    <li><a href="#">Legal Notice</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms and Conditions</a></li>
+                    <li><a href="#">Sitemap</a></li>
+                    <li><a href="#">Cookie policy</a></li>
+                </ul>
+            </div>
+
+            <!-- Language & Payments -->
+            <div class="footer-col">
+                <div class="lang-currency">
+                    <select>
+                        <option>English</option>
+                        <option>Arabic</option>
+                    </select>
+                    <select>
+                        <option>$ USD</option>
+                        <option>€ EUR</option>
+                        <option>£ GBP</option>
+                    </select>
+                </div>
+                <h4>Payments</h4>
+                <div class="payments">
+                    <img src="https://img.icons8.com/color/48/000000/visa.png" alt="Visa">
+                    <img src="https://img.icons8.com/color/48/000000/mastercard.png" alt="Mastercard">
+                    <img src="https://img.icons8.com/color/48/000000/amex.png" alt="Amex">
+                    <img src="https://img.icons8.com/color/48/000000/paypal.png" alt="Paypal">
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom -->
+        <div class="footer-bottom">
+            <p>© Bustammitel.net, All right reserved. Designed by <a href="#">Shoaib Rajpoot </a></p>
+        </div>
+    </footer>
+
+    <!-- FontAwesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

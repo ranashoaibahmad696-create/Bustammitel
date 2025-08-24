@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to Bustammitel</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/4b5b57e8d4.js" crossorigin="anonymous"></script>
+
+    <style>
+        :root {
+            --brand: #2e3f60;
+            --brand-dark: #0056b3;
+            --text: #333;
+            --bg: #fff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f7fa;
+            color: var(--text);
+        }
+
+        /* ===== Navbar (आपका design जस का तस रहेगा) ===== */
+        nav {
+            width: 100%;
+            background: var(--bg);
+            color: var(--text);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 70px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, .1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--brand);
+            font-weight: 700;
+            font-size: 20px;
+        }
+
+        .logo img {
+            height: 50px;
+            width: auto;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 28px;
+            align-items: center;
+        }
+
+        .nav-links li {
+            position: relative;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-size: 17px;
+            font-weight: 500;
+            transition: .3s ease;
+            padding: 5px 8px;
+            display: inline-block;
+        }
+
+        .nav-links a:hover {
+            color: var(--brand);
+            transform: translateY(-4px);
+            box-shadow: 0 3px 8px rgba(0, 123, 255, .3);
+            border-radius: 4px;
+        }
+
+        .dropdown {
+            display: none;
+            position: absolute;
+            top: 40px;
+            left: 0;
+            background: #fff;
+            min-width: 180px;
+            border-radius: 6px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, .12);
+        }
+
+        .dropdown a {
+            display: block;
+            padding: 10px 12px;
+            color: var(--text);
+            font-size: 15px;
+        }
+
+        .dropdown a:hover {
+            background: #f5f7fb;
+            color: var(--brand);
+        }
+
+        .nav-links li:hover .dropdown {
+            display: block;
+        }
+
+        .btn-login {
+            padding: 9px 18px;
+            border-radius: 25px;
+            border: 1.5px solid var(--brand);
+            background: transparent;
+            color: var(--brand);
+            cursor: pointer;
+            transition: .3s;
+            font-size: 15px;
+            text-decoration: none;
+        }
+
+        .btn-login:hover {
+            background: var(--brand);
+            color: #fff;
+            transform: translateY(-3px);
+            box-shadow: 0 3px 8px rgba(0, 123, 255, .3);
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: var(--text);
+        }
+
+        @media (max-width:768px) {
+            nav {
+                flex-wrap: wrap;
+                padding: 15px 22px;
+            }
+
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                margin-top: 12px;
+                background: #fff;
+                padding: 15px 0;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links li {
+                text-align: center;
+                padding: 10px 0;
+            }
+
+            .dropdown {
+                position: static;
+                box-shadow: none;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+        }
+
+        /* ===== Hero Section with Live Background ===== */
+        .hero {
+            position: relative;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #fff;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: url("https://media.istockphoto.com/id/2189341261/photo/contact-us-customer-service-channel-concept-using-laptop-and-virtual-screen-icons-of-customer.jpg?s=612x612&w=0&k=20&c=olRPoOJ0LjmuHEQ9igXtNqPAf51VhEoBaH4sIKpWx3c=") center/cover no-repeat;
+            z-index: -2;
+            filter: brightness(0.6);
+        }
+
+        .overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(120deg, rgba(46, 63, 96, 0.8), rgba(0, 86, 179, 0.7), rgba(255, 193, 7, 0.6));
+            background-size: 300% 300%;
+            animation: gradientMove 10s ease infinite;
+            z-index: -1;
+        }
+
+        @keyframes gradientMove {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: bold;
+        }
+
+        .hero .highlight {
+            color: #ffc107;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-top: 10px;
+            color: #f1f1f1;
+        }
+
+        /* ===== Contact Info Cards ===== */
+        .contact-card {
+            background: #fff;
+            border-radius: 14px;
+            padding: 35px 20px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            transition: all 0.3s ease;
+            border-top: 4px solid var(--brand);
+        }
+
+        .contact-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12);
+        }
+
+        .contact-card i {
+            font-size: 40px;
+            color: var(--brand);
+            margin-bottom: 12px;
+        }
+
+        /* ===== Contact Form ===== */
+        .contact-form {
+            background: #fff;
+            border-radius: 14px;
+            padding: 40px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .contact-form h4 {
+            color: var(--brand);
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .btn-brand {
+            background: var(--brand);
+            color: #fff;
+            border-radius: 8px;
+            padding: 10px;
+            font-weight: 500;
+            transition: .3s;
+        }
+
+        .btn-brand:hover {
+            background: var(--brand-dark);
+        }
+
+        iframe {
+            border-radius: 14px;
+            width: 100%;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .footer {
+            background: #0c1424;
+            color: #ddd;
+            font-family: Arial, sans-serif;
+            padding-top: 50px;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+            padding: 0 40px 40px;
+        }
+
+        .footer-col h4 {
+            color: #fff;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        .footer-col p,
+        .footer-col li {
+            font-size: 14px;
+            margin: 6px 0;
+        }
+
+        .footer-col ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-col ul li a {
+            text-decoration: none;
+            color: #bbb;
+            transition: color .3s;
+        }
+
+        .footer-col ul li a:hover {
+            color: #fff;
+        }
+
+        .social-links a {
+            display: inline-block;
+            margin: 0 5px;
+            color: #fff;
+            background: #1a2336;
+            padding: 8px;
+            border-radius: 50%;
+            transition: background .3s;
+        }
+
+        .social-links a:hover {
+            background: #007bff;
+        }
+
+        .lang-currency select {
+            background: #1a2336;
+            color: #fff;
+            border: none;
+            padding: 6px 10px;
+            margin: 5px 0;
+            border-radius: 5px;
+        }
+
+        .payments img {
+            width: 50px;
+            margin: 5px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding: 15px;
+            border-top: 1px solid #2e3b50;
+            font-size: 14px;
+            color: #aaa;
+        }
+
+        .footer-bottom a {
+            color: #fff;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ===== Navbar ===== -->
+    <nav>
+        <a href="#" class="logo">
+            <img src="assets/img/logo_transparent.png" alt="VOIP Logo">
+            Bustammitel.net
+        </a>
+
+        <span class="menu-toggle" onclick="document.getElementById('menu').classList.toggle('active')">☰</span>
+
+        <ul class="nav-links" id="menu">
+            <li><a href="index.html">Home</a></li>
+            <li>
+                <a href="#">Services ▼</a>
+                <div class="dropdown">
+                    <a href="siptrunking.html">SIP Trunking</a>
+                    <a href="hosted pbx.html">Hosted PBX</a>
+                    <a href="call center.html">Call Center</a>
+                    <a href="voip minute.html">VoIP Minutes</a>
+                </div>
+            </li>
+            <li><a href="esim countries.html">eSIM countries</a></li>
+            <li><a href="solution.html">Solutions</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="register form.html" class="btn-login">Login</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="overlay"></div>
+        <div class="hero-content">
+            <h1>Contact <span class="highlight">VOIP Solutions</span></h1>
+            <p>We’re here to help you with all your VOIP needs</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container py-5">
+
+        <!-- Contact Info Cards -->
+        <div class="row g-4 mb-5">
+            <div class="col-md-4">
+                <div class="contact-card">
+                    <i class="fas fa-phone-alt"></i>
+                    <h5>Call Us</h5>
+                    <p class="mb-0">+92 300 1234567</p>
+                    <p>+92 42 9876543</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="contact-card">
+                    <i class="fas fa-envelope"></i>
+                    <h5>Email Us</h5>
+                    <p>support@voipsolutions.com</p>
+                    <p>sales@voipsolutions.com</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="contact-card">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h5>Visit Us</h5>
+                    <p>VOIP Solutions Pvt Ltd</p>
+                    <p>Gulberg, Lahore, Pakistan</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact Form & Map -->
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="contact-form">
+                    <h4>Send us a Message</h4>
+                    <form>
+                        <div class="mb-3">
+                            <label class="form-label">Your Name</label>
+                            <input type="text" class="form-control" placeholder="Enter your name">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Email Address</label>
+                            <input type="email" class="form-control" placeholder="Enter your email">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Message</label>
+                            <textarea class="form-control" rows="5" placeholder="Write your message..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-brand w-100">Send Message</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Map -->
+            <div class="col-md-6">
+                <h4 class="mb-3">Find Us on Map</h4>
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d13604.427913882015!2d74.3436!3d31.5204!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39190f98f9cabc%3A0x7e55a26c3b9c1c6d!2sGulberg%20Lahore!5e0!3m2!1sen!2s!4v1693338942384"
+                    height="400" style="border:0;" allowfullscreen="" loading="lazy">
+                </iframe>
+            </div>
+        </div>
+    </div>
+    <!-- ======= FOOTER ======= -->
+    <footer class="footer">
+        <div class="footer-container">
+
+            <!-- Get In Touch -->
+            <div class="footer-col">
+                <h4>Get In Touch</h4>
+                <p><i class="fa fa-map-marker"></i> 123 Street, New York, USA</p>
+                <p><i class="fa fa-envelope"></i> info@example.com</p>
+                <p><i class="fa fa-phone"></i> +012 345 67890</p>
+                <p><i class="fa fa-phone"></i> +012 345 67890</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+
+            <!-- Company -->
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Press</a></li>
+                    <li><a href="#">Gift Cards</a></li>
+                    <li><a href="#">Magazine</a></li>
+                </ul>
+            </div>
+
+            <!-- Support -->
+            <div class="footer-col">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">Contact</a></li>
+                    <li><a href="#">Legal Notice</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms and Conditions</a></li>
+                    <li><a href="#">Sitemap</a></li>
+                    <li><a href="#">Cookie policy</a></li>
+                </ul>
+            </div>
+
+            <!-- Language & Payments -->
+            <div class="footer-col">
+                <div class="lang-currency">
+                    <select>
+                        <option>English</option>
+                        <option>Arabic</option>
+                    </select>
+                    <select>
+                        <option>$ USD</option>
+                        <option>€ EUR</option>
+                        <option>£ GBP</option>
+                    </select>
+                </div>
+                <h4>Payments</h4>
+                <div class="payments">
+                    <img src="https://img.icons8.com/color/48/000000/visa.png" alt="Visa">
+                    <img src="https://img.icons8.com/color/48/000000/mastercard.png" alt="Mastercard">
+                    <img src="https://img.icons8.com/color/48/000000/amex.png" alt="Amex">
+                    <img src="https://img.icons8.com/color/48/000000/paypal.png" alt="Paypal">
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom -->
+        <div class="footer-bottom">
+            <p>© Bustammitel.net, All right reserved. Designed by <a href="#">Shoaib Rajpoot</a></p>
+        </div>
+    </footer>
+
+    <!-- FontAwesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+
+
+</body>
+
+</html>

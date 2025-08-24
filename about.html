@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to Bustammitel</title>
+</head>
+<style>
+    /* ===== Navbar Theme ===== */
+    :root {
+        --nav-brand: #2e3f60;
+        --nav-brand-dark: #0056b3;
+        --nav-text: #333;
+        --nav-bg: #fff;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, Helvetica, sans-serif
+    }
+
+    /* ===== Navbar ===== */
+    nav {
+        width: 100%;
+        background: var(--nav-bg);
+        color: var(--nav-text);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 70px;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, .1);
+    }
+
+    .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        color: var(--nav-brand);
+        font-weight: 700;
+        font-size: 20px;
+    }
+
+    .logo img {
+        height: 50px;
+        width: auto;
+    }
+
+    .nav-links {
+        list-style: none;
+        display: flex;
+        gap: 28px;
+        align-items: center
+    }
+
+    .nav-links li {
+        position: relative
+    }
+
+    .nav-links a {
+        text-decoration: none;
+        color: var(--nav-text);
+        font-size: 17px;
+        font-weight: 500;
+        transition: .3s ease;
+        padding: 5px 8px;
+        display: inline-block
+    }
+
+    .nav-links a:hover {
+        color: var(--nav-brand);
+        transform: translateY(-4px);
+        box-shadow: 0 3px 8px rgba(0, 123, 255, .3);
+        border-radius: 4px
+    }
+
+    .dropdown {
+        display: none;
+        position: absolute;
+        top: 40px;
+        left: 0;
+        background: #fff;
+        min-width: 180px;
+        border-radius: 6px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, .12)
+    }
+
+    .dropdown a {
+        display: block;
+        padding: 10px 12px;
+        color: var(--nav-text);
+        font-size: 15px
+    }
+
+    .dropdown a:hover {
+        background: #f5f7fb;
+        color: var(--nav-brand)
+    }
+
+    .nav-links li:hover .dropdown {
+        display: block
+    }
+
+    .btn-login,
+    .btn-signup {
+        padding: 9px 18px;
+        border-radius: 25px;
+        border: none;
+        cursor: pointer;
+        font-size: 15px;
+        transition: .3s;
+        text-decoration: none
+    }
+
+    .btn-login {
+        background: transparent;
+        border: 1.5px solid var(--nav-brand);
+        color: var(--nav-brand)
+    }
+
+    .btn-login:hover {
+        background: var(--nav-brand);
+        color: #fff;
+        transform: translateY(-3px);
+        box-shadow: 0 3px 8px rgba(0, 123, 255, .3)
+    }
+
+    .btn-signup {
+        background: var(--nav-brand);
+        color: #fff;
+        margin-left: 8px
+    }
+
+    .btn-signup:hover {
+        background: var(--nav-brand-dark);
+        transform: translateY(-3px);
+        box-shadow: 0 3px 8px rgba(0, 123, 255, .3)
+    }
+
+    .menu-toggle {
+        display: none;
+        font-size: 28px;
+        cursor: pointer;
+        color: var(--nav-text)
+    }
+
+    @media (max-width:768px) {
+        nav {
+            flex-wrap: wrap;
+            padding: 15px 22px
+        }
+
+        .nav-links {
+            display: none;
+            flex-direction: column;
+            width: 100%;
+            margin-top: 12px;
+            background: #fff;
+            padding: 15px 0
+        }
+
+        .nav-links.active {
+            display: flex
+        }
+
+        .nav-links li {
+            text-align: center;
+            padding: 10px 0
+        }
+
+        .dropdown {
+            position: static;
+            box-shadow: none
+        }
+
+        .menu-toggle {
+            display: block
+        }
+    }
+
+    /* ===== About Section Theme ===== */
+    :root {
+        --about-bg: #0b1220;
+        --about-ink: #eaf2ff;
+        --about-muted: #b8c4dd;
+        --about-brand: #6aa0ff;
+        --about-brand-2: #7ef0ff;
+        --about-glass: rgba(255, 255, 255, 0.08);
+        --about-stroke: rgba(255, 255, 255, 0.15);
+    }
+
+    .container {
+        width: min(1100px, 92%);
+        margin-inline: auto
+    }
+
+    .voip-about {
+        position: relative;
+        min-height: 70vh;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        color: var(--about-ink);
+        background: linear-gradient(180deg, rgba(11, 18, 32, 0.6), rgba(11, 18, 32, 0.95));
+    }
+
+    .voip-about__bg {
+        position: absolute;
+        inset: 0;
+        background-image: url('https://media.istockphoto.com/id/2191153555/photo/communication-network-system-concept-smartphone-screen-shows-customer-service-settings-icon.jpg?s=612x612&w=0&k=20&c=cS5ri1L1_BH8Xy9dBXGIW2uzv3kTo9yhcPzcjbWCHFI=');
+        background-size: cover;
+        background-position: center;
+        filter: brightness(0.6) saturate(1.1);
+        transform: scale(1.02);
+    }
+
+    .voip-about__overlay {
+        position: absolute;
+        inset: 0;
+        background:
+            radial-gradient(60rem 60rem at 20% 20%, rgba(106, 160, 255, 0.35), transparent 60%),
+            radial-gradient(50rem 50rem at 80% 30%, rgba(126, 240, 255, 0.25), transparent 60%);
+        mix-blend: screen;
+        pointer-events: none;
+    }
+
+    .voip-about__content {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        padding: 72px 0;
+    }
+
+    .pill {
+        display: inline-block;
+        padding: .35rem .7rem;
+        border: 1px solid var(--about-stroke);
+        background: var(--about-glass);
+        backdrop-filter: blur(6px);
+        border-radius: 999px;
+        font-size: .85rem;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+    }
+
+    .voip-about h1 {
+        margin: 14px auto 10px;
+        line-height: 1.12;
+        font-size: clamp(1.8rem, 2.8vw + 1rem, 3rem);
+        max-width: 22ch;
+    }
+
+    .voip-about p {
+        color: var(--about-muted);
+        max-width: 62ch;
+        margin: 0.5rem auto 1.25rem;
+        font-size: 1.05rem;
+    }
+
+    .voip-about__highlights {
+        display: flex;
+        gap: 14px;
+        justify-content: center;
+        flex-wrap: wrap;
+        margin: 18px 0 26px;
+    }
+
+    .h-item {
+        min-width: 160px;
+        padding: 12px 16px;
+        border-radius: 14px;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
+        border: 1px solid var(--about-stroke);
+        backdrop-filter: blur(6px);
+        text-align: center;
+    }
+
+    .h-item strong {
+        font-size: 1.4rem;
+        display: block
+    }
+
+    .h-item span {
+        color: var(--about-muted);
+        font-size: .95rem
+    }
+
+    .cta {
+        display: inline-block;
+        padding: 12px 18px;
+        border-radius: 12px;
+        background: linear-gradient(90deg, var(--about-brand), var(--about-brand-2));
+        color: #061124;
+        text-decoration: none;
+        font-weight: 700;
+        box-shadow: 0 6px 24px rgba(122, 190, 255, .35);
+        transition: transform .15s ease, box-shadow .2s ease;
+    }
+
+    .cta:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 28px rgba(122, 190, 255, .5)
+    }
+
+    .voip-info {
+        display: grid;
+        gap: 28px;
+        padding: 40px 0 70px;
+        grid-template-columns: 1.1fr 1fr;
+    }
+
+    .voip-info .info-text h2 {
+        font-size: 1.6rem;
+        margin: 0 0 .4rem
+    }
+
+    .voip-info .info-text p {
+        color: #5b6783;
+        margin: 0 0 .8rem
+    }
+
+    .bullets {
+        padding-left: 1rem;
+        margin: 0;
+        color: #465270
+    }
+
+    .bullets li {
+        margin: .35rem 0
+    }
+
+    .info-cards {
+        display: grid;
+        gap: 14px;
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .card {
+        padding: 16px;
+        border-radius: 14px;
+        border: 1px solid #e6eaf3;
+        background: #ffffff;
+        box-shadow: 0 4px 14px rgba(20, 40, 80, 0.06);
+    }
+
+    .card .icon {
+        font-size: 1.4rem;
+        line-height: 1
+    }
+
+    .card h3 {
+        margin: .4rem 0 .25rem;
+        font-size: 1.05rem
+    }
+
+    .card p {
+        color: #5b6783;
+        font-size: .95rem
+    }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+        .info-cards {
+            grid-template-columns: repeat(2, 1fr)
+        }
+
+        .voip-info {
+            grid-template-columns: 1fr
+        }
+    }
+
+    @media (max-width: 540px) {
+        .info-cards {
+            grid-template-columns: 1fr
+        }
+
+        .voip-about__highlights {
+            gap: 10px
+        }
+
+        .h-item {
+            min-width: unset;
+            width: 46%
+        }
+    }
+
+    .container {
+        width: min(1100px, 92%);
+        margin-inline: auto;
+        padding: 40px 0;
+    }
+
+    .sec-title {
+        text-align: center;
+        font-size: 1.8rem;
+        margin-bottom: .2rem;
+    }
+
+    .sec-sub {
+        text-align: center;
+        color: #555;
+        margin-bottom: 2rem;
+    }
+
+    .esim-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 20px;
+    }
+
+    .esim-card {
+        text-align: center;
+        padding: 18px 14px;
+        border-radius: 14px;
+        border: 1px solid #e6eaf3;
+        background: #fff;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .esim-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+    }
+
+    .esim-card img {
+        width: 46px;
+        height: auto;
+        border-radius: 6px;
+        margin-bottom: 8px;
+    }
+
+    .esim-card h3 {
+        margin: 6px 0 4px;
+        font-size: 1.1rem;
+        color: #222;
+    }
+
+    .esim-card p {
+        font-size: .95rem;
+        color: #666;
+    }
+
+    .container {
+        width: min(1100px, 92%);
+        margin-inline: auto;
+        padding: 40px 0;
+    }
+
+    .sec-title {
+        text-align: center;
+        font-size: 1.8rem;
+        margin-bottom: .2rem;
+    }
+
+    .sec-sub {
+        text-align: center;
+        color: #555;
+        margin-bottom: 2rem;
+    }
+
+    .esim-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+    }
+
+    .esim-card {
+        text-align: center;
+        padding: 16px;
+        border: 1px solid #e6eaf3;
+        border-radius: 14px;
+        background: #fff;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    .esim-card img {
+        width: 40px;
+        height: auto;
+        border-radius: 6px;
+        margin-bottom: 8px;
+    }
+
+    .esim-card h3 {
+        margin: 6px 0 4px;
+        font-size: 1rem;
+        color: #222;
+    }
+
+    .esim-card p {
+        font-size: .9rem;
+        color: #666;
+    }
+
+    .footer {
+        background: #0c1424;
+        color: #ddd;
+        font-family: Arial, sans-serif;
+        padding-top: 50px;
+    }
+
+    .footer-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 30px;
+        padding: 0 40px 40px;
+    }
+
+    .footer-col h4 {
+        color: #fff;
+        margin-bottom: 15px;
+        font-size: 16px;
+    }
+
+    .footer-col p,
+    .footer-col li {
+        font-size: 14px;
+        margin: 6px 0;
+    }
+
+    .footer-col ul {
+        list-style: none;
+        padding: 0;
+    }
+
+    .footer-col ul li a {
+        text-decoration: none;
+        color: #bbb;
+        transition: color .3s;
+    }
+
+    .footer-col ul li a:hover {
+        color: #fff;
+    }
+
+    .social-links a {
+        display: inline-block;
+        margin: 0 5px;
+        color: #fff;
+        background: #1a2336;
+        padding: 8px;
+        border-radius: 50%;
+        transition: background .3s;
+    }
+
+    .social-links a:hover {
+        background: #007bff;
+    }
+
+    .lang-currency select {
+        background: #1a2336;
+        color: #fff;
+        border: none;
+        padding: 6px 10px;
+        margin: 5px 0;
+        border-radius: 5px;
+    }
+
+    .payments img {
+        width: 50px;
+        margin: 5px;
+    }
+
+    .footer-bottom {
+        text-align: center;
+        padding: 15px;
+        border-top: 1px solid #2e3b50;
+        font-size: 14px;
+        color: #aaa;
+    }
+
+    .footer-bottom a {
+        color: #fff;
+        text-decoration: none;
+    }
+
+    :root {
+        --bg: #ffffff;
+        --surface: #ffffff;
+        --elev: #f5f7fb;
+        /* light card fill */
+        --border: #e5e8ef;
+        --text: #101828;
+        /* dark text */
+        --muted: #475467;
+        /* secondary text */
+        --accent: #635bff;
+        /* brand accent */
+        --accent-2: #9667ff;
+        --shadow: 0 8px 24px rgba(16, 24, 40, .06);
+    }
+
+    * {
+        box-sizing: border-box
+    }
+
+    body {
+        margin: 0;
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+    }
+
+    .section {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 64px 20px;
+    }
+
+    .kicker {
+        text-transform: uppercase;
+        letter-spacing: .12em;
+        font-weight: 600;
+        color: var(--accent);
+        margin-bottom: 8px;
+        display: inline-block;
+    }
+
+    h2 {
+        font-size: clamp(24px, 3vw, 36px);
+        margin: 0 0 12px;
+        color: var(--text);
+    }
+
+    .sub {
+        color: var(--muted);
+        margin-bottom: 28px;
+        max-width: 780px;
+    }
+
+    .grid {
+        display: grid;
+        grid-template-columns: 1.1fr 1fr;
+        gap: 32px;
+        align-items: center;
+    }
+
+    @media (max-width: 900px) {
+        .grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    .features {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 22px 20px;
+        box-shadow: var(--shadow);
+    }
+
+    .features h3 {
+        margin: 0 0 10px;
+        font-size: 20px;
+        color: var(--text);
+    }
+
+    .list {
+        display: grid;
+        gap: 12px;
+    }
+
+    .li {
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+    }
+
+    .tick {
+        flex: 0 0 20px;
+        width: 20px;
+        height: 20px;
+        border-radius: 999px;
+        background: radial-gradient(60% 60% at 50% 50%, var(--accent), var(--accent-2));
+        box-shadow: 0 0 8px rgba(99, 91, 255, .45);
+        display: grid;
+        place-items: center;
+    }
+
+    .tick svg {
+        width: 12px;
+        height: 12px;
+        color: white
+    }
+
+    .li b {
+        color: var(--text);
+    }
+
+    .li p {
+        margin: 0;
+        color: var(--muted);
+    }
+
+    /* Light visual card */
+    .visual {
+        position: relative;
+        border-radius: 16px;
+        overflow: hidden;
+        isolation: isolate;
+        background: var(--elev);
+        border: 1px solid var(--border);
+        min-height: 320px;
+        display: grid;
+        place-items: center;
+        box-shadow: var(--shadow);
+    }
+
+    .visual::before {
+        content: "";
+        position: absolute;
+        inset: -35%;
+        background: radial-gradient(42% 42% at 60% 35%, rgba(153, 119, 255, .25), transparent 60%),
+            radial-gradient(34% 34% at 40% 65%, rgba(99, 91, 255, .18), transparent 60%);
+        filter: blur(24px);
+        z-index: 0;
+    }
+
+    .phone {
+        position: relative;
+        z-index: 1;
+        width: 76%;
+        max-width: 520px;
+        aspect-ratio: 16/9;
+        border-radius: 18px;
+        background:
+            linear-gradient(145deg, rgba(255, 255, 255, .7), rgba(255, 255, 255, .12)) border-box,
+            url("https://media.istockphoto.com/id/2171106769/photo/esim-technology-illustration-with-a-smartphone-in-hand-featuring-a-digital-holographic.jpg?s=612x612&w=0&k=20&c=RhLI2k8OCREMi77qj24_Zz5Ede-2okcL6Dg2Z_7vcZs=") center/cover no-repeat;
+        border: 2px solid transparent;
+        box-shadow:
+            0 10px 28px rgba(16, 24, 40, .10),
+            inset 0 0 0 1px rgba(255, 255, 255, .6);
+        transform: perspective(900px) rotateX(6deg) rotateY(-8deg);
+    }
+
+    .note {
+        color: var(--muted);
+        font-size: 14px;
+        margin-top: 14px;
+    }
+</style>
+
+<body>
+    <!-- ===== Navbar ===== -->
+    <nav>
+        <a href="#" class="logo">
+            <img src="assets/img/logo_transparent.png" alt="VOIP Logo">
+            Bustammitel.net
+        </a>
+
+        <span class="menu-toggle" onclick="document.getElementById('menu').classList.toggle('active')">☰</span>
+
+        <ul class="nav-links" id="menu">
+            <li><a href="index.html">Home</a></li>
+            <li>
+                <a href="#">Services ▼</a>
+                <div class="dropdown">
+                    <a href="siptrunking.html">SIP Trunking</a>
+                    <a href="hosted pbx.html">Hosted PBX</a>
+                    <a href="call center.html">Call Center</a>
+                    <a href="voip minute.html">VoIP Minutes</a>
+                </div>
+            </li>
+            <li><a href="esim countries.html">eSIM Countries</a></li>
+            <li><a href="solution.html">Solutions</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li>
+                <a href="register form.html" class="btn-login">Login</a>
+                <!-- <a href="#" class="btn-signup">Sign Up</a> -->
+            </li>
+        </ul>
+    </nav>
+
+    <!-- ============ ABOUT US (VOIP) SECTION ============ -->
+    <section class="voip-about">
+        <div class="voip-about__bg"></div>
+        <div class="voip-about__overlay"></div>
+
+        <div class="voip-about__content container">
+            <span class="pill">About Us</span>
+            <h1>Reliable VOIP Solutions for Modern Businesses</h1>
+            <p>
+                Hum scalable aur secure VOIP platforms banate hain jiss se aapki team
+                world-class call quality, low latency routing, aur 99.9% uptime ke sath
+                connect rehti hai. Carrier-grade infrastructure + human support = zero hassle.
+            </p>
+
+            <div class="voip-about__highlights">
+                <div class="h-item">
+                    <strong>99.9%</strong>
+                    <span>Uptime SLA</span>
+                </div>
+                <div class="h-item">
+                    <strong>140+</strong>
+                    <span>Countries Covered</span>
+                </div>
+                <div class="h-item">
+                    <strong>24/7</strong>
+                    <span>Support</span>
+                </div>
+            </div>
+
+            <a href="#learn-more" class="cta">Learn More</a>
+        </div>
+    </section>
+
+    <!-- ============ SHORT INFO BELOW ============ -->
+    <section id="learn-more" class="voip-info container">
+        <div class="info-text">
+            <h2>Why Choose Us</h2>
+            <p>
+                Hum SIP Trunking, Cloud PBX, WebRTC SDKs aur AI call analytics provide karte hain.
+                Quick deployment, transparent pricing, aur enterprise-grade security hamari pehchan hai.
+            </p>
+            <ul class="bullets">
+                <li>HD Voice &amp; Global Routing</li>
+                <li>Number Porting &amp; Compliance</li>
+                <li>Realtime Dashboards &amp; Alerts</li>
+            </ul>
+        </div>
+
+        <div class="info-cards">
+            <article class="card">
+                <div class="icon">📞</div>
+                <h3>SIP Trunking</h3>
+                <p>Scalable channels, smart failover, aur crystal-clear calls.</p>
+            </article>
+
+            <article class="card">
+                <div class="icon">☁️</div>
+                <h3>Cloud PBX</h3>
+                <p>IVR, call queues, call recording — sab kuch browser se manage.</p>
+            </article>
+
+            <article class="card">
+                <div class="icon">🧠</div>
+                <h3>AI Analytics</h3>
+                <p>Transcripts, sentiment, QA scorecards — better CX with insights.</p>
+            </article>
+        </div>
+    </section>
+    <section class="section">
+        <span class="kicker">An Array of Solutions</span>
+        <h2>Comprehensive, secure, and future‑ready connectivity</h2>
+        <p class="sub">Our suite of advanced technology services supports a diverse clientele—from individual users to
+            global enterprises—delivering reliable connectivity at scale.</p>
+
+        <div class="grid">
+            <div class="features">
+                <h3>eSim App Features</h3>
+                <div class="list">
+                    <div class="li">
+                        <span class="tick" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M20 6L9 17l-5-5" />
+                            </svg>
+                        </span>
+                        <p><b>Instant Activation</b> — Connect in minutes with seamless eSIM setup.</p>
+                    </div>
+                    <div class="li">
+                        <span class="tick" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M20 6L9 17l-5-5" />
+                            </svg>
+                        </span>
+                        <p><b>Global Coverage</b> — Affordable local and international plans.</p>
+                    </div>
+                    <div class="li">
+                        <span class="tick" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M20 6L9 17l-5-5" />
+                            </svg>
+                        </span>
+                        <p><b>Multiple Profiles</b> — Switch between personal and business easily.</p>
+                    </div>
+                </div>
+                <p class="note">Note:Welcome to Bustammitel(PVT) LTD</p>
+            </div>
+
+            <div class="visual" role="img" aria-label="Phone preview with soft glow">
+                <div class="phone"></div>
+            </div>
+        </div>
+    </section>
+
+
+
+
+    <!-- ============ STYLES ============ -->
+    <!-- ============ ESIM COUNTRIES (200) ============ -->
+    <section class="esim-countries container">
+        <h2 class="sec-title"> ESIM Available</h2>
+        <p class="sec-sub"> Avaliable all countries ESIM</p>
+        <div id="esimGrid" class="esim-grid"></div>
+    </section>
+    <script>
+        // 200 ISO country/territory codes (2-letter). Names will be generated automatically.
+        const countryCodes = [
+            "us", "gb", "ca", "fr", "de", "it", "es", "pt", "nl", "be", "lu", "ie", "dk", "no", "se", "fi", "is", "ch", "at", "pl",
+            "cz", "sk", "hu", "si", "hr", "ba", "rs", "me", "mk", "al", "gr", "ro", "bg", "md", "ua", "by", "lt", "lv", "ee", "ru",
+            "tr", "cy", "mt", "mc", "sm", "ad", "li", "va",
+            "il", "ps", "jo", "lb", "sy", "iq", "sa", "ae", "qa", "bh", "kw", "om", "ye", "ir",
+            "af", "pk", "in", "bd", "lk", "np", "bt", "mv",
+            "cn", "hk", "mo", "tw", "jp", "kr", "kp", "mn", "kz", "kg", "tj", "uz", "tm", "az", "am", "ge",
+            "my", "sg", "th", "vn", "la", "kh", "mm", "id", "ph", "bn", "tl",
+            "au", "nz", "pg", "fj", "sb", "to", "ws", "tv", "ki", "fm", "mh", "pw", "nr", "vu", "ck", "nu", "wf", "nc", "pf", "gu", "mp", "as",
+            "ma", "dz", "tn", "ly", "eg", "sd", "ss", "er", "et", "dj", "so", "ke", "ug", "tz", "rw", "bi", "zm", "zw", "mz", "mw", "ao", "na", "bw", "za", "ls", "sz", "mg", "mu", "sc", "km", "re", "yt", "ga", "cg", "cd", "gq", "st", "cm", "ng", "gh", "ci", "bf", "tg", "bj", "ne", "ml", "mr", "sn", "gm", "gw", "sl", "lr", "gn", "cv", "sh", "eh", "cf", "td",
+            "mx", "bz", "gt", "sv", "hn", "ni", "cr", "pa", "cu", "ht", "do", "jm", "tt", "bb", "ag", "dm", "gd", "vc", "lc", "kn", "bs", "ai", "bm", "ky", "vg", "vi", "pr", "mq", "gp", "mf", "bl", "sx", "bq", "cw",
+            "ar", "cl", "uy", "py", "bo", "pe", "ec", "co", "ve", "gy", "sr", "gf", "fk", "br", "gl", "gi", "gg", "je", "im", "ax", "fo"
+        ]; // = 200 items
+
+        const grid = document.getElementById("esimGrid");
+        const nameFmt = new Intl.DisplayNames(['en'], { type: 'region' });
+
+        countryCodes.forEach(code => {
+            const name = nameFmt.of(code.toUpperCase()) || code.toUpperCase();
+            const card = document.createElement("div");
+            card.className = "esim-card";
+            card.innerHTML = `
+      <img src="https://flagcdn.com/w40/${code}.png" alt="${name} Flag">
+      <h3>eSIM ${name}</h3>
+      <p>Instant activation available in ${name}.</p>
+    `;
+            grid.appendChild(card);
+        });
+    </script>
+    <footer class="footer">
+        <div class="footer-container">
+
+            <!-- Get In Touch -->
+            <div class="footer-col">
+                <h4>Get In Touch</h4>
+                <p><i class="fa fa-map-marker"></i> 123 Street, New York, USA</p>
+                <p><i class="fa fa-envelope"></i> info@example.com</p>
+                <p><i class="fa fa-phone"></i> +012 345 67890</p>
+                <p><i class="fa fa-phone"></i> +012 345 67890</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+
+            <!-- Company -->
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Press</a></li>
+                    <li><a href="#">Gift Cards</a></li>
+                    <li><a href="#">Magazine</a></li>
+                </ul>
+            </div>
+
+            <!-- Support -->
+            <div class="footer-col">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">Contact</a></li>
+                    <li><a href="#">Legal Notice</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms and Conditions</a></li>
+                    <li><a href="#">Sitemap</a></li>
+                    <li><a href="#">Cookie policy</a></li>
+                </ul>
+            </div>
+
+            <!-- Language & Payments -->
+            <div class="footer-col">
+                <div class="lang-currency">
+                    <select>
+                        <option>English</option>
+                        <option>Arabic</option>
+                    </select>
+                    <select>
+                        <option>$ USD</option>
+                        <option>€ EUR</option>
+                        <option>£ GBP</option>
+                    </select>
+                </div>
+                <h4>Payments</h4>
+                <div class="payments">
+                    <img src="https://img.icons8.com/color/48/000000/visa.png" alt="Visa">
+                    <img src="https://img.icons8.com/color/48/000000/mastercard.png" alt="Mastercard">
+                    <img src="https://img.icons8.com/color/48/000000/amex.png" alt="Amex">
+                    <img src="https://img.icons8.com/color/48/000000/paypal.png" alt="Paypal">
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom -->
+        <div class="footer-bottom">
+            <p>© Bustammitel.net, All right reserved. Designed by <a href="#">Shoaib Rajpoot </a></p>
+        </div>
+    </footer>
+
+    <!-- FontAwesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+</body>
+
+</html>

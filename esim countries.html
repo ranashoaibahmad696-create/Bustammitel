@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome to Bustammitel</title>
+  <style>
+    /* ===== Navbar Theme ===== */
+    :root {
+      --nav-brand: #2e3f60;
+      --nav-brand-dark: #0056b3;
+      --nav-text: #333;
+      --nav-bg: #fff;
+
+      --bg: #f6f7fb;
+      --card: #fff;
+      --ink: #1f2937;
+      --muted: #6b7280;
+      --brand: #0d6efd;
+      --accent: #ffd84d;
+      --shadow: 0 10px 28px rgba(16, 24, 40, .08);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif
+    }
+  /* ===== Navbar Theme ===== */
+    :root {
+        --nav-brand: #2e3f60;
+        --nav-brand-dark: #0056b3;
+        --nav-text: #333;
+        --nav-bg: #fff;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, Helvetica, sans-serif
+    }
+
+    /* ===== Navbar ===== */
+    nav {
+        width: 100%;
+        background: var(--nav-bg);
+        color: var(--nav-text);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 70px;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, .1);
+    }
+
+    .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        color: var(--nav-brand);
+        font-weight: 700;
+        font-size: 20px;
+    }
+
+    .logo img {
+        height: 50px;
+        width: auto;
+    }
+
+    .nav-links {
+        list-style: none;
+        display: flex;
+        gap: 28px;
+        align-items: center
+    }
+
+    .nav-links li {
+        position: relative
+    }
+
+    .nav-links a {
+        text-decoration: none;
+        color: var(--nav-text);
+        font-size: 17px;
+        font-weight: 500;
+        transition: .3s ease;
+        padding: 5px 8px;
+        display: inline-block
+    }
+
+    .nav-links a:hover {
+        color: var(--nav-brand);
+        transform: translateY(-4px);
+        box-shadow: 0 3px 8px rgba(0, 123, 255, .3);
+        border-radius: 4px
+    }
+
+    .dropdown {
+        display: none;
+        position: absolute;
+        top: 40px;
+        left: 0;
+        background: #fff;
+        min-width: 180px;
+        border-radius: 6px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, .12)
+    }
+
+    .dropdown a {
+        display: block;
+        padding: 10px 12px;
+        color: var(--nav-text);
+        font-size: 15px
+    }
+
+    .dropdown a:hover {
+        background: #f5f7fb;
+        color: var(--nav-brand)
+    }
+
+    .nav-links li:hover .dropdown {
+        display: block
+    }
+
+    .btn-login,
+    .btn-signup {
+        padding: 9px 18px;
+        border-radius: 25px;
+        border: none;
+        cursor: pointer;
+        font-size: 15px;
+        transition: .3s;
+        text-decoration: none
+    }
+
+    .btn-login {
+        background: transparent;
+        border: 1.5px solid var(--nav-brand);
+        color: var(--nav-brand)
+    }
+
+    .btn-login:hover {
+        background: var(--nav-brand);
+        color: #fff;
+        transform: translateY(-3px);
+        box-shadow: 0 3px 8px rgba(0, 123, 255, .3)
+    }
+
+    .btn-signup {
+        background: var(--nav-brand);
+        color: #fff;
+        margin-left: 8px
+    }
+
+    .btn-signup:hover {
+        background: var(--nav-brand-dark);
+        transform: translateY(-3px);
+        box-shadow: 0 3px 8px rgba(0, 123, 255, .3)
+    }
+
+    .menu-toggle {
+        display: none;
+        font-size: 28px;
+        cursor: pointer;
+        color: var(--nav-text)
+    }
+
+    @media (max-width:768px) {
+        nav {
+            flex-wrap: wrap;
+            padding: 15px 22px
+        }
+
+        .nav-links {
+            display: none;
+            flex-direction: column;
+            width: 100%;
+            margin-top: 12px;
+            background: #fff;
+            padding: 15px 0
+        }
+
+        .nav-links.active {
+            display: flex
+        }
+
+        .nav-links li {
+            text-align: center;
+            padding: 10px 0
+        }
+
+        .dropdown {
+            position: static;
+            box-shadow: none
+        }
+
+        .menu-toggle {
+            display: block
+        }
+    }
+
+    /* ===== Layout ===== */
+    body {
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 16px
+    }
+
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .search {
+      padding: 8px 12px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      width: 250px;
+    }
+
+    .btn {
+      padding: 8px 14px;
+      border: 1px solid var(--brand);
+      background: #fff;
+      color: var(--brand);
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      min-height: 260px;
+    }
+
+    .flag {
+      height: 120px;
+      position: relative;
+    }
+
+    .flag img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .chip {
+      position: absolute;
+      left: 10px;
+      bottom: 10px;
+      background: #fff;
+      font-weight: 700;
+      font-size: .72rem;
+      padding: .25rem .55rem;
+      border-radius: 999px;
+    }
+
+    .body {
+      padding: 12px;
+    }
+
+    .country {
+      margin: 0;
+      font-weight: 700;
+      font-size: 1.05rem
+    }
+
+    .info {
+      margin: .5rem 0 0;
+      font-size: .9rem;
+      color: #555;
+    }
+
+    .rate {
+      margin-top: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px;
+      border-top: 1px solid #eee;
+    }
+
+    .buy {
+      background: var(--brand);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 6px 10px;
+      cursor: pointer;
+    }
+     .esim-available {
+    position: relative;
+    background: url("https://media.istockphoto.com/id/967105184/photo/flags-and-airplane.jpg?s=612x612&w=0&k=20&c=VfPpt3M62R3d5213HBxlrCaqzYpbISX1Fi4V0_-dzbE=") center/cover no-repeat;
+    min-height: 350px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #fff;
+    padding: 60px 60px;
+  }
+
+  .esim-available::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.6); /* dark overlay for readability */
+  }
+
+  .esim-available .content {
+    position: relative;
+    z-index: 1;
+    max-width: 800px;
+  }
+
+  .esim-available h2 {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+    font-weight: bold;
+  }
+
+  .esim-available p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+  }
+  .footer {
+        background: #0c1424;
+        color: #ddd;
+        font-family: Arial, sans-serif;
+        padding-top: 50px;
+    }
+
+    .footer-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 30px;
+        padding: 0 40px 40px;
+    }
+
+    .footer-col h4 {
+        color: #fff;
+        margin-bottom: 15px;
+        font-size: 16px;
+    }
+
+    .footer-col p,
+    .footer-col li {
+        font-size: 14px;
+        margin: 6px 0;
+    }
+
+    .footer-col ul {
+        list-style: none;
+        padding: 0;
+    }
+
+    .footer-col ul li a {
+        text-decoration: none;
+        color: #bbb;
+        transition: color .3s;
+    }
+
+    .footer-col ul li a:hover {
+        color: #fff;
+    }
+
+    .social-links a {
+        display: inline-block;
+        margin: 0 5px;
+        color: #fff;
+        background: #1a2336;
+        padding: 8px;
+        border-radius: 50%;
+        transition: background .3s;
+    }
+
+    .social-links a:hover {
+        background: #007bff;
+    }
+
+    .lang-currency select {
+        background: #1a2336;
+        color: #fff;
+        border: none;
+        padding: 6px 10px;
+        margin: 5px 0;
+        border-radius: 5px;
+    }
+
+    .payments img {
+        width: 50px;
+        margin: 5px;
+    }
+
+    .footer-bottom {
+        text-align: center;
+        padding: 15px;
+        border-top: 1px solid #2e3b50;
+        font-size: 14px;
+        color: #aaa;
+    }
+
+    .footer-bottom a {
+        color: #fff;
+        text-decoration: none;
+    }
+
+  </style>
+</head>
+
+<body>
+  <!-- ===== Navbar ===== -->
+   <!-- ===== Navbar ===== -->
+    <nav>
+        <a href="#" class="logo">
+            <img src="assets/img/logo_transparent.png" alt="VOIP Logo">
+            Bustammitel.net
+        </a>
+
+        <span class="menu-toggle" onclick="document.getElementById('menu').classList.toggle('active')">☰</span>
+
+        <ul class="nav-links" id="menu">
+            <li><a href="index.html">Home</a></li>
+            <li>
+                <a href="#">Services ▼</a>
+                <div class="dropdown">
+                    <a href="siptrunking.html">SIP Trunking</a>
+                    <a href="hosted pbx.html">Hosted PBX</a>
+                    <a href="call center.html">Call Center</a>
+                    <a href="voip minutes.html">VoIP Minutes</a>
+                </div>
+            </li>
+            <li><a href="esim countries.html">eSIM Countries</a></li>
+            <li><a href="solution.html">Solutions</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li>
+                <a href="#" class="btn-login">Login</a>
+                <!-- <a href="#" class="btn-signup">Sign Up</a> -->
+            </li>
+        </ul>
+  </nav>
+  <!-- eSIM Available Section -->
+<section class="esim-available">
+  <div class="content">
+    <h2>eSIM Available</h2>
+    <p>
+      Our eSIM service lets you stay connected worldwide without the need
+      of a physical SIM card. Just scan the QR code and start using high-speed
+      internet instantly!
+    </p>
+  </div>
+</section>
+
+  <!-- ===== Controls ===== -->
+  <div class="container">
+    <div class="controls">
+      <input type="text" id="q" class="search" placeholder="Search country...">
+      <button id="sortBtn" class="btn">Sort A–Z</button>
+    </div>
+
+    <!-- ===== Grid ===== -->
+    <div id="grid" class="grid"></div>
+  </div>
+
+  <footer style="text-align:center; padding:20px; background:#0b1220; color:#fff;">
+    © 2025 eSIM Catalog
+  </footer>
+
+  <!-- ===== JavaScript ===== -->
+  <script>
+    const SEED = [
+      { country: 'Pakistan', code: 'pk', info: '7-Day • 1 GB • LTE', rate: 'PKR 0.70/min' },
+      { country: 'India', code: 'in', info: '15-Day • 3 GB • LTE', rate: 'INR 1.20/min' },
+      { country: 'United States', code: 'us', info: '30-Day • 5 GB • 5G', rate: '$0.05/MB' },
+      { country: 'United Arab Emirates', code: 'ae', info: '7-Day • 2 GB • 5G', rate: 'AED 0.18/MB' },
+      { country: 'Saudi Arabia', code: 'sa', info: '10-Day • 3 GB • LTE', rate: 'SAR 0.20/MB' }
+    ];
+
+    const ESIMS = [...SEED];
+    const FILL_CODES = ['us', 'gb', 'de', 'tr', 'my', 'pk', 'in', 'ae', 'sa', 'qa'];
+    while (ESIMS.length < 50) {
+      const i = ESIMS.length + 1;
+      ESIMS.push({ country: 'Country ' + i, code: FILL_CODES[i % FILL_CODES.length], info: '7-Day • 1 GB • LTE', rate: '$0.10/MB' });
+    }
+
+    const grid = document.getElementById('grid');
+    const q = document.getElementById('q');
+    const sortBtn = document.getElementById('sortBtn');
+    let asc = true;
+
+    const flagURL = (code, w = 320) => `https://flagcdn.com/w${w}/${code}.png`;
+
+    function cardTemplate(item) {
+      return `
+      <article class="card">
+        <div class="flag">
+          <img src="${flagURL(item.code)}" alt="${item.country} flag" onerror="this.src='https://flagcdn.com/w320/us.png'">
+          <span class="chip">${item.code.toUpperCase()}</span>
+        </div>
+        <div class="body">
+          <h3 class="country">${item.country}</h3>
+          <p class="info">${item.info}</p>
+        </div>
+        <div class="rate">
+          <span class="price">${item.rate}</span>
+          <button class="buy">Buy eSIM</button>
+        </div>
+      </article>`;
+    }
+
+    function render(list) {
+      grid.innerHTML = list.map(cardTemplate).join('');
+    }
+
+    function applySearch() {
+      const v = q.value.trim().toLowerCase();
+      const filtered = ESIMS.filter(x => x.country.toLowerCase().includes(v));
+      render(filtered);
+    }
+
+    q.addEventListener('input', applySearch);
+    sortBtn.addEventListener('click', () => {
+      asc = !asc;
+      ESIMS.sort((a, b) => asc ? a.country.localeCompare(b.country) : b.country.localeCompare(a.country));
+      sortBtn.textContent = asc ? 'Sort A–Z' : 'Sort Z–A';
+      applySearch();
+    });
+
+    // Initial
+    ESIMS.sort((a, b) => a.country.localeCompare(b.country));
+    render(ESIMS);
+  </script>
+      <footer class="footer">
+        <div class="footer-container">
+
+            <!-- Get In Touch -->
+            <div class="footer-col">
+                <h4>Get In Touch</h4>
+                <p><i class="fa fa-map-marker"></i> 123 Street, New York, USA</p>
+                <p><i class="fa fa-envelope"></i> info@example.com</p>
+                <p><i class="fa fa-phone"></i> +012 345 67890</p>
+                <p><i class="fa fa-phone"></i> +012 345 67890</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+
+            <!-- Company -->
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Press</a></li>
+                    <li><a href="#">Gift Cards</a></li>
+                    <li><a href="#">Magazine</a></li>
+                </ul>
+            </div>
+
+            <!-- Support -->
+            <div class="footer-col">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">Contact</a></li>
+                    <li><a href="#">Legal Notice</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms and Conditions</a></li>
+                    <li><a href="#">Sitemap</a></li>
+                    <li><a href="#">Cookie policy</a></li>
+                </ul>
+            </div>
+
+            <!-- Language & Payments -->
+            <div class="footer-col">
+                <div class="lang-currency">
+                    <select>
+                        <option>English</option>
+                        <option>Arabic</option>
+                    </select>
+                    <select>
+                        <option>$ USD</option>
+                        <option>€ EUR</option>
+                        <option>£ GBP</option>
+                    </select>
+                </div>
+                <h4>Payments</h4>
+                <div class="payments">
+                    <img src="https://img.icons8.com/color/48/000000/visa.png" alt="Visa">
+                    <img src="https://img.icons8.com/color/48/000000/mastercard.png" alt="Mastercard">
+                    <img src="https://img.icons8.com/color/48/000000/amex.png" alt="Amex">
+                    <img src="https://img.icons8.com/color/48/000000/paypal.png" alt="Paypal">
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom -->
+        <div class="footer-bottom">
+            <p>© Bustammitel.net, All right reserved. Designed by <a href="#">Shoaib Rajpoot </a></p>
+        </div>
+    </footer>
+
+    <!-- FontAwesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+</body>
+</html>
